@@ -6,10 +6,10 @@
     --noir:#0B0A09; --coal:#16130F; --coal2:#1D1915;
     --bone:#F2EFE9; --bone2:#E9E4DA; --ink:#161310;
     --taupe:#9A9081; --taupe-d:#6E6558;
-    --gold:#B39051; --gold-soft:#CBB07E;
+    --gold:#B39051; --gold-soft:#CBB07E; --gold-deep:#8A6C38;
     --acid:#D8FF3D;
+    --ok:#4C9159; --warn:#C08A3E;
     --line:#2A2620; --line-bone:#D8D2C4;
-    --ok:#3E7C4B; --warn:#A8722A;
     --serif:"Didot","Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif;
     --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     --mono:ui-monospace,"SF Mono",Menlo,"Roboto Mono",monospace;
@@ -26,7 +26,7 @@
   input,select{font-family:inherit}
   :focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
 
-  /* ───────── stage & phone frame ───────── */
+  /* ───────── stage & frame ───────── */
   #stage{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px 0}
   #app{
     position:relative;width:min(430px,100vw);height:min(880px,94dvh);
@@ -47,67 +47,124 @@
     position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
     padding:26px 22px calc(112px + env(safe-area-inset-bottom));
     opacity:0;visibility:hidden;transform:translateY(8px);
-    transition:opacity .28s ease,transform .28s ease,visibility .28s;
+    transition:opacity .26s ease,transform .26s ease,visibility .26s;
   }
   .screen.active{opacity:1;visibility:visible;transform:none}
-
   .eyebrow{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--taupe);margin-bottom:10px}
   .hairline{border:0;border-top:1px solid var(--line);margin:22px 0}
+  .backbar{
+    display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe);
+    padding:6px 2px;
+  }
+  .backbar:hover{color:var(--bone)}
 
-  /* ───────── wordmark ───────── */
   .mark{font-family:var(--serif);letter-spacing:.04em;display:inline-flex;align-items:baseline;gap:2px}
   .mark .star{font-size:.55em;transform:translateY(-.6em);display:inline-block}
   .mark-sub{font-size:8.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--taupe)}
 
-  /* ───────── home ───────── */
-  .home-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px}
-  .home-head .mark{font-size:30px}
-  #greet{font-family:var(--serif);font-size:26px;line-height:1.15;margin:20px 0 4px;text-wrap:balance}
-  #greetTipo{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft)}
-
-  .hero{
-    margin-top:20px;background:var(--bone);color:var(--ink);border-radius:18px;
-    padding:22px 20px 20px;position:relative;overflow:hidden;
+  /* ───────── circuito (home) ───────── */
+  #scr-circuito .mark{font-size:34px}
+  .circ-lede{font-family:var(--serif);font-size:21px;line-height:1.25;margin:18px 0 4px;color:#E7E1D4;text-wrap:balance}
+  .circ-sub{font-size:12.5px;color:var(--taupe);margin-bottom:8px}
+  .citylist{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  .citycard{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;
+    border:1px solid var(--line);border-radius:16px;padding:15px 17px;width:100%;
+    transition:border-color .15s,transform .12s;
   }
-  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(115deg,transparent 30%,rgba(179,144,81,.13) 45%,transparent 60%)}
-  .hero .eyebrow{color:var(--taupe-d)}
-  .hero h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.04;letter-spacing:.01em;text-wrap:balance}
-  .hero .ed{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe-d);margin:9px 0 14px}
-  .hero .when{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink);
-    border-top:1px solid var(--line-bone);padding-top:12px;display:flex;justify-content:space-between;gap:10px}
-  .btn-primary{
-    display:block;width:100%;margin-top:16px;padding:15px 18px;border-radius:12px;
-    background:var(--ink);color:var(--bone);font-size:12px;letter-spacing:.2em;text-transform:uppercase;
-    transition:transform .15s ease;
-  }
-  .btn-primary:active{transform:scale(.98)}
+  .citycard:hover{border-color:#4A4335}
+  .citycard:active{transform:scale(.985)}
+  .citycard .cn{font-family:var(--serif);font-size:20px;line-height:1.1}
+  .citycard .cm{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe);margin-top:4px}
+  .citycard .cd{font-family:var(--mono);font-size:12px;color:#C8C0B2;text-align:right;white-space:nowrap}
+  .citycard .cd small{display:block;font-size:9px;color:var(--taupe-d);letter-spacing:.08em;margin-top:3px}
+  .citycard.hot{border-color:var(--gold-deep);background:linear-gradient(120deg,rgba(179,144,81,.10),transparent 55%)}
+  .citycard.hot .badge{display:inline-block;font-size:8.5px;letter-spacing:.2em;color:#241C0D;background:linear-gradient(120deg,#A88743,#CBB07E);border-radius:999px;padding:3px 9px;margin-bottom:6px;font-weight:800}
 
   .sp-strip{
-    margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;
     border:1px solid var(--line);border-radius:14px;padding:13px 16px;
   }
   .sp-strip .lbl{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe)}
   .sp-name{font-family:var(--serif);font-size:19px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft)}
+  .foot{margin-top:26px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4E4738;line-height:1.8}
 
-  .cities{display:flex;flex-wrap:wrap;gap:8px}
-  .city{
-    padding:9px 13px;border:1px solid var(--line);border-radius:999px;
-    font-size:11px;letter-spacing:.08em;color:#C8C0B2;
-    transition:border-color .15s,color .15s;
+  /* ───────── cidade ───────── */
+  .city-head h1{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05;text-wrap:balance}
+  .city-head .cm{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);margin-top:8px}
+  .city-head .cl{font-size:12px;color:var(--taupe);margin-top:5px}
+  .access{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  .acc{
+    text-align:left;border:1px solid var(--line);border-radius:16px;padding:15px 15px 13px;
+    transition:border-color .15s,transform .12s;
   }
-  .city:hover{border-color:var(--taupe)}
-  .city.on{background:var(--bone);color:var(--ink);border-color:var(--bone);font-weight:600}
-  .city .uf{color:var(--taupe);font-size:9px;margin-left:4px}
-  .city.on .uf{color:var(--taupe-d)}
+  .acc:active{transform:scale(.97)}
+  .acc .ai{font-size:18px}
+  .acc h3{font-size:13.5px;font-weight:700;margin-top:8px}
+  .acc p{font-size:11px;color:var(--taupe);margin-top:3px;line-height:1.45}
+  .acc.primary{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+  .acc.primary p{color:var(--taupe-d)}
+  .ag-item{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+  .ag-item:last-child{border-bottom:0}
+  .ag-time{font-family:var(--mono);font-size:12px;color:var(--taupe);min-width:44px;padding-top:4px;font-variant-numeric:tabular-nums}
+  .ag-title{font-family:var(--serif);font-size:18px;line-height:1.15}
+  .ag-title .sp-tag{color:var(--gold-soft)}
+  .ag-kind{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);margin-top:4px}
+  .day-lbl{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin:16px 0 2px;font-weight:700}
+  .soon{border:1px dashed #3A342B;border-radius:14px;padding:18px;font-size:12.5px;color:var(--taupe);text-align:center;margin-top:6px}
 
-  .why{display:flex;flex-direction:column;gap:16px}
-  .why-row{display:flex;gap:14px;align-items:flex-start}
-  .why-row .n{font-family:var(--serif);font-size:20px;color:var(--gold);min-width:26px;line-height:1.2}
-  .why-row h4{font-size:13.5px;font-weight:600;margin-bottom:3px}
-  .why-row p{font-size:12.5px;line-height:1.55;color:var(--taupe)}
+  /* ───────── código / formulários ───────── */
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);margin-bottom:7px}
+  .field input{
+    width:100%;padding:13px 14px;border-radius:12px;border:1px solid #3A342B;
+    background:var(--coal);color:var(--bone);font-size:15px;
+  }
+  .field input::placeholder{color:#5A5347}
+  .field input:focus{outline:none;border-color:var(--gold)}
+  #codeInput{font-family:var(--mono);font-size:20px;letter-spacing:.22em;text-align:center;text-transform:uppercase}
+  .hint{font-size:11.5px;color:var(--taupe-d);margin-top:10px;line-height:1.6}
+  .btn{
+    display:block;width:100%;padding:15px 18px;border-radius:12px;margin-top:6px;
+    background:var(--bone);color:var(--ink);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+    transition:transform .15s,opacity .15s;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn[disabled]{opacity:.35;cursor:not-allowed}
+  .btn.gold{background:linear-gradient(120deg,#A88743,#CBB07E);color:#241C0D}
+  .code-ok{
+    display:none;margin:14px 0 4px;padding:14px 16px;border-radius:12px;
+    background:#12200F;border:1px solid #2C4A24;font-size:13px;color:#CFE7C2;
+  }
+  .code-ok.show{display:block;animation:pop .25s ease}
+  .code-ok b{color:#8FDF6E}
+  #leadForm{display:none;margin-top:18px}
+  #leadForm.show{display:block;animation:pop .3s ease}
+  .lgpd{display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px}
+  .lgpd input{width:17px;height:17px;margin-top:2px;accent-color:var(--gold)}
+  .lgpd span{font-size:11.5px;color:var(--taupe);line-height:1.55}
+  @keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
 
-  .foot{margin-top:30px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#4E4738;line-height:1.8}
+  /* ───────── ingresso ───────── */
+  .tix{display:grid;gap:10px;margin:6px 0 16px}
+  .tk{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;
+    border:1px solid var(--line);border-radius:14px;padding:15px 16px;width:100%;
+  }
+  .tk .tn{font-size:14px;font-weight:700}
+  .tk .td{font-size:11px;color:var(--taupe);margin-top:2px}
+  .tk .tp{font-family:var(--mono);font-size:16px;color:var(--gold-soft);white-space:nowrap}
+  .tk.sel{border-color:var(--gold);background:linear-gradient(120deg,rgba(179,144,81,.12),transparent 60%)}
+  .paybox{
+    display:none;margin-top:16px;background:var(--coal);border:1px solid #3A342B;border-radius:16px;
+    padding:18px;text-align:center;
+  }
+  .paybox.show{display:block;animation:pop .25s ease}
+  .paybox .qr{background:#fff;border-radius:10px;padding:10px;display:inline-block}
+  .paybox .qr img{display:block;width:120px;height:120px}
+  .paybox .st{font-family:var(--mono);font-size:12px;color:var(--taupe);margin-top:12px}
+  .paybox .st.ok{color:#8FDF6E;font-weight:700}
 
   /* ───────── boarding pass ───────── */
   .pass{
@@ -118,163 +175,132 @@
     background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.5) 38%,transparent 52%);
     transform:translateX(-120%);animation:sheen 7s ease-in-out infinite}
   @keyframes sheen{0%,55%{transform:translateX(-120%)}75%,100%{transform:translateX(130%)}}
-
   .pass-top{display:flex;align-items:flex-start;justify-content:space-between;padding:20px 20px 0}
   .pass-top .mark{font-size:24px;color:var(--ink)}
   .pass-top .mark-sub{color:var(--taupe-d)}
   .pass-sp{text-align:right}
   .pass-sp .lbl{font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--taupe-d)}
   .pass-sp .sp-name{font-size:15px;display:block;margin-top:3px;color:var(--gold)}
-
   .pass-name-blk{padding:22px 20px 4px}
   .pass-name-blk .lbl{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--taupe-d)}
-  #passName{font-family:var(--serif);font-size:34px;line-height:1.02;margin-top:5px;letter-spacing:.01em;text-wrap:balance}
+  #passName{font-family:var(--serif);font-size:32px;line-height:1.02;margin-top:5px;text-wrap:balance}
   .cred-chip{
     display:inline-block;margin-top:11px;padding:6px 13px;border-radius:999px;
-    font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;
+    font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
     background:var(--ink);color:var(--bone);
   }
-  .cred-chip.vip{background:linear-gradient(120deg,#A88743,#CBB07E 60%,#A88743);color:#241C0D}
-  .cred-chip.imprensa{background:#2E2A24;color:var(--bone)}
-  .cred-chip.comprador{background:#3E4A3E;color:var(--bone)}
-
-  .pass-grid{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;
-    padding:20px;font-family:var(--mono);
-  }
+  .cred-chip.conv{background:linear-gradient(120deg,#A88743,#CBB07E 60%,#A88743);color:#241C0D}
+  .cred-chip.ing{background:#2E3A2E;color:#D9EBD3}
+  .pass-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;padding:20px;font-family:var(--mono)}
   .pf .lbl{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe-d);font-family:var(--sans)}
   .pf .v{font-size:14px;letter-spacing:.04em;margin-top:4px;font-variant-numeric:tabular-nums}
   .pass-local{padding:0 20px 20px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--taupe-d)}
-
   .perf{position:relative;height:0;border-top:2px dashed var(--line-bone)}
-  .perf::before,.perf::after{
-    content:"";position:absolute;top:-13px;width:26px;height:26px;border-radius:50%;
-    background:var(--noir);
-  }
+  .perf::before,.perf::after{content:"";position:absolute;top:-13px;width:26px;height:26px;border-radius:50%;background:var(--noir)}
   .perf::before{left:-14px}
   .perf::after{right:-14px}
-
   .pass-qr{display:flex;align-items:center;gap:18px;padding:20px}
   .qr-box{background:#fff;border:1px solid var(--line-bone);border-radius:10px;padding:10px;flex:0 0 auto}
   .qr-box img{display:block;width:104px;height:104px}
   .qr-meta{font-family:var(--mono);font-size:11px;line-height:1.9;color:var(--taupe-d)}
   .qr-meta .tok{color:var(--ink);letter-spacing:.05em}
   .qr-meta .sig{color:var(--ok);font-weight:600}
-
   .wallet{display:flex;gap:10px;margin-top:16px}
   .wallet button{
     flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
     padding:13px 10px;border-radius:12px;background:#000;color:#fff;
-    font-size:12px;font-weight:600;border:1px solid #2E2922;
-    transition:transform .15s ease;
+    font-size:12px;font-weight:600;border:1px solid #2E2922;transition:transform .15s;
   }
   .wallet button:active{transform:scale(.97)}
-  .wallet svg{flex:0 0 auto}
   .pass-note{margin-top:16px;font-size:12px;line-height:1.6;color:var(--taupe)}
+  .empty{
+    border:1px dashed #3A342B;border-radius:18px;padding:34px 22px;text-align:center;margin-top:10px;
+  }
+  .empty .e1{font-family:var(--serif);font-size:22px;color:#C8C0B2;text-wrap:balance}
+  .empty p{font-size:12.5px;color:var(--taupe);margin:10px 0 18px;line-height:1.6}
 
-  /* ───────── agenda ───────── */
-  .days{display:flex;gap:8px;margin-bottom:18px}
-  .day{
-    flex:1;padding:11px;border:1px solid var(--line);border-radius:12px;text-align:center;
-    font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe);
+  /* ───────── painel da marca ───────── */
+  .m-head h2{font-family:var(--serif);font-weight:400;font-size:30px}
+  .m-head .cm{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-top:6px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+  .stat{border:1px solid var(--line);border-radius:14px;padding:14px 12px}
+  .stat .k{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);line-height:1.5}
+  .stat .v{font-family:var(--serif);font-size:25px;margin-top:6px;font-variant-numeric:tabular-nums}
+  .stat .v small{font-size:13px;color:var(--taupe)}
+  .stat.live .v{color:var(--gold-soft)}
+  .progress{height:6px;border-radius:999px;background:#26221C;margin:16px 0 4px;overflow:hidden}
+  .progress i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#8A6C38,#CBB07E)}
+  .plabel{font-size:11px;color:var(--taupe);margin-bottom:10px}
+  .codes{margin-top:8px}
+  .code-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;
   }
-  .day.on{background:var(--bone);color:var(--ink);border-color:var(--bone);font-weight:700}
-  .ag-item{
-    display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line);
-  }
-  .ag-item:last-child{border-bottom:0}
-  .ag-time{font-family:var(--mono);font-size:12px;color:var(--taupe);min-width:44px;padding-top:4px;font-variant-numeric:tabular-nums}
-  .ag-main{flex:1}
-  .ag-title{font-family:var(--serif);font-size:19px;line-height:1.15}
-  .ag-title .sp-tag{color:var(--gold-soft)}
-  .ag-kind{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);margin-top:4px}
-  .fav{
-    flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
-    display:flex;align-items:center;justify-content:center;color:var(--taupe);
-    transition:transform .15s,color .15s,border-color .15s;font-size:15px;
-  }
-  .fav.on{color:var(--gold);border-color:var(--gold)}
-  .fav:active{transform:scale(.9)}
-  .ag-hint{margin-top:18px;font-size:12px;color:var(--taupe);line-height:1.6}
+  .code-row:last-child{border-bottom:0}
+  .code-row .cc{font-family:var(--mono);letter-spacing:.08em;color:#C8C0B2}
+  .code-row .who{font-size:11.5px;color:var(--taupe)}
+  .pill{font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;padding:4px 10px;border-radius:999px}
+  .pill.on{background:#1D2A17;color:#8FDF6E;border:1px solid #2C4A24}
+  .pill.off{background:#26221C;color:var(--taupe);border:1px solid #38332B}
+  .m-note{margin-top:16px;font-size:12px;color:var(--taupe);line-height:1.6}
 
-  /* ───────── staff / portaria ───────── */
-  .scanner{
-    position:relative;background:#0A0C07;border:1px solid #232A18;border-radius:18px;
-    height:230px;overflow:hidden;margin-bottom:14px;
-  }
+  /* ───────── organização ───────── */
+  .scanner{position:relative;background:#0A0C07;border:1px solid #232A18;border-radius:18px;height:190px;overflow:hidden;margin-bottom:14px}
   .scan-corners i{position:absolute;width:30px;height:30px;border-color:var(--acid);border-style:solid;border-width:0}
-  .scan-corners i:nth-child(1){top:16px;left:16px;border-top-width:2px;border-left-width:2px}
-  .scan-corners i:nth-child(2){top:16px;right:16px;border-top-width:2px;border-right-width:2px}
-  .scan-corners i:nth-child(3){bottom:16px;left:16px;border-bottom-width:2px;border-left-width:2px}
-  .scan-corners i:nth-child(4){bottom:16px;right:16px;border-bottom-width:2px;border-right-width:2px}
-  .scan-line{position:absolute;left:10%;right:10%;height:2px;background:linear-gradient(90deg,transparent,var(--acid),transparent);
-    top:20%;animation:scan 2.6s ease-in-out infinite;box-shadow:0 0 14px rgba(216,255,61,.4)}
-  @keyframes scan{0%,100%{top:18%}50%{top:78%}}
-  .scan-hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;
-    font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#5E6B33}
-  .btn-scan{
-    display:block;width:100%;padding:15px;border-radius:12px;background:var(--acid);color:#141604;
-    font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;
-    transition:transform .15s ease;
-  }
+  .scan-corners i:nth-child(1){top:14px;left:14px;border-top-width:2px;border-left-width:2px}
+  .scan-corners i:nth-child(2){top:14px;right:14px;border-top-width:2px;border-right-width:2px}
+  .scan-corners i:nth-child(3){bottom:14px;left:14px;border-bottom-width:2px;border-left-width:2px}
+  .scan-corners i:nth-child(4){bottom:14px;right:14px;border-bottom-width:2px;border-right-width:2px}
+  .scan-line{position:absolute;left:10%;right:10%;height:2px;background:linear-gradient(90deg,transparent,var(--acid),transparent);top:20%;animation:scan 2.6s ease-in-out infinite;box-shadow:0 0 14px rgba(216,255,61,.4)}
+  @keyframes scan{0%,100%{top:16%}50%{top:80%}}
+  .scan-hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#5E6B33}
+  .btn-scan{display:block;width:100%;padding:15px;border-radius:12px;background:var(--acid);color:#141604;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;transition:transform .15s}
   .btn-scan:active{transform:scale(.98)}
-
   .scan-res{margin-top:14px;border-radius:14px;padding:16px 18px;display:none}
   .scan-res.show{display:block;animation:pop .25s ease}
-  @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
   .scan-res.ok{background:#12200F;border:1px solid #2C4A24}
   .scan-res.dup{background:#241B0C;border:1px solid #57431C}
   .scan-res .st{font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;margin-bottom:8px}
   .scan-res.ok .st{color:#8FDF6E}
   .scan-res.dup .st{color:#E0A94F}
-  .scan-res .who{font-family:var(--serif);font-size:22px;margin-bottom:3px}
+  .scan-res .who{font-family:var(--serif);font-size:21px;margin-bottom:3px}
   .scan-res .det{font-family:var(--mono);font-size:11.5px;color:#B6AF9F;letter-spacing:.04em}
+  .brandbars{margin-top:8px}
+  .bb{padding:11px 0;border-bottom:1px solid var(--line)}
+  .bb:last-child{border-bottom:0}
+  .bb .r1{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}
+  .bb .r1 .bn{font-family:var(--serif);font-size:16px}
+  .bb .r1 .bv{font-family:var(--mono);font-size:12px;color:#C8C0B2;font-variant-numeric:tabular-nums}
+  .bb .bar{height:5px;border-radius:999px;background:#26221C;overflow:hidden}
+  .bb .bar i{display:block;height:100%;background:linear-gradient(90deg,#8A6C38,#CBB07E)}
+  .org-note{margin-top:14px;font-size:12px;color:var(--taupe);line-height:1.6}
 
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
-  .stat{border:1px solid var(--line);border-radius:14px;padding:14px 12px}
-  .stat .k{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe);line-height:1.5}
-  .stat .v{font-family:var(--serif);font-size:26px;margin-top:6px;font-variant-numeric:tabular-nums}
-  .stat .v small{font-size:14px;color:var(--taupe)}
-  .stat.live .v{color:var(--acid)}
-  .staff-note{margin-top:16px;font-size:12px;line-height:1.6;color:var(--taupe)}
-
-  /* ───────── tab bar ───────── */
+  /* ───────── tab bar / notif / toast / demo ───────── */
   #tabbar{
     position:absolute;left:0;right:0;bottom:0;z-index:30;
     display:flex;justify-content:space-around;align-items:stretch;
     padding:10px 8px calc(14px + env(safe-area-inset-bottom));
     background:linear-gradient(180deg,rgba(11,10,9,0) 0%,rgba(11,10,9,.92) 26%,var(--noir) 60%);
   }
-  .tab{
-    display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;
-    color:#6E6558;font-size:9px;letter-spacing:.16em;text-transform:uppercase;
-    padding:6px 2px;transition:color .2s;
-  }
+  .tab{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;color:#6E6558;font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:6px 2px;transition:color .2s}
   .tab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.5}
   .tab.on{color:var(--bone)}
-  .tab.on .dot{width:4px;height:4px;border-radius:50%;background:var(--gold)}
   .tab .dot{width:4px;height:4px;border-radius:50%;background:transparent}
+  .tab.on .dot{background:var(--gold)}
 
-  /* ───────── push notification ───────── */
   #notif{
     position:absolute;top:12px;left:12px;right:12px;z-index:60;
     background:rgba(242,239,233,.97);color:var(--ink);border-radius:16px;
     padding:13px 15px;display:flex;gap:12px;align-items:center;
     box-shadow:0 18px 40px rgba(0,0,0,.5);
-    transform:translateY(-130%);transition:transform .4s cubic-bezier(.2,.9,.3,1.1);
-    cursor:pointer;
+    transform:translateY(-130%);transition:transform .4s cubic-bezier(.2,.9,.3,1.1);cursor:pointer;
   }
   #notif.show{transform:none}
-  #notif .ic{
-    width:38px;height:38px;border-radius:10px;background:var(--ink);color:var(--bone);
-    display:flex;align-items:center;justify-content:center;
-    font-family:var(--serif);font-size:13px;flex:0 0 auto;letter-spacing:.02em;
-  }
+  #notif .ic{width:38px;height:38px;border-radius:10px;background:var(--ink);color:var(--bone);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:13px;flex:0 0 auto}
   #notif .tt{font-size:12.5px;font-weight:700}
   #notif .bd{font-size:12px;color:#4A4438;margin-top:1px;line-height:1.4}
   #notif .ago{margin-left:auto;font-size:10px;color:var(--taupe-d);flex:0 0 auto;align-self:flex-start}
 
-  /* ───────── toast ───────── */
   #toast{
     position:absolute;bottom:calc(108px + env(safe-area-inset-bottom));left:24px;right:24px;z-index:70;
     background:#26221C;border:1px solid #38332B;color:var(--bone);
@@ -283,7 +309,6 @@
   }
   #toast.show{opacity:1;transform:none}
 
-  /* ───────── demo FAB & panel ───────── */
   #fab{
     position:absolute;right:16px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:40;
     width:46px;height:46px;border-radius:50%;
@@ -301,66 +326,19 @@
   #demoPanel h3{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:16px}
   .dp-field{margin-bottom:13px}
   .dp-field label{display:block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe);margin-bottom:6px}
-  .dp-field input,.dp-field select{
-    width:100%;padding:11px 13px;border-radius:10px;border:1px solid #38332B;
-    background:var(--noir);color:var(--bone);font-size:14px;
-  }
-  .dp-row{display:flex;gap:10px;margin-top:16px}
-  .dp-row button{
-    flex:1;padding:12px;border-radius:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
-  }
+  .dp-field input{width:100%;padding:11px 13px;border-radius:10px;border:1px solid #38332B;background:var(--noir);color:var(--bone);font-size:14px}
+  .dp-row{display:flex;gap:10px;margin-top:14px}
+  .dp-row button{flex:1;padding:12px;border-radius:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
   #dPush{background:var(--bone);color:var(--ink)}
   #dReset{border:1px solid #38332B;color:var(--taupe)}
   #demoClose{position:absolute;top:14px;right:18px;color:var(--taupe);font-size:20px;padding:4px 8px}
 
-  /* ───────── onboarding ───────── */
-  #ob{
-    position:absolute;inset:0;z-index:100;overflow-y:auto;
-    background:var(--noir);
-    background-image:radial-gradient(130% 70% at 50% -10%,#221C13 0%,var(--noir) 58%);
-    display:flex;flex-direction:column;justify-content:center;gap:34px;
-    padding:44px 28px calc(40px + env(safe-area-inset-bottom));
-    transition:opacity .5s ease,visibility .5s;
-  }
-  #ob.hide{opacity:0;visibility:hidden}
-  .ob-logo{text-align:center;animation:rise .8s ease both}
-  .ob-logo .mark{font-size:64px}
-  .ob-logo .mark-sub{display:block;margin-top:10px;font-size:10px}
-  .ob-tag{margin-top:18px;font-family:var(--serif);font-size:17px;font-style:italic;color:#C8C0B2;text-wrap:balance;line-height:1.5}
-  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-
-  .ob-card{animation:rise .8s .2s ease both}
-  .ob-field{margin-bottom:20px}
-  .ob-field>label,.ob-field>.lbl{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe);margin-bottom:9px}
-  #obName{
-    width:100%;background:transparent;border:0;border-bottom:1px solid #3A342B;
-    padding:8px 2px 10px;color:var(--bone);font-family:var(--serif);font-size:26px;
-  }
-  #obName:focus{outline:none;border-bottom-color:var(--gold)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{
-    padding:9px 14px;border:1px solid #3A342B;border-radius:999px;
-    font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#C8C0B2;
-    transition:all .15s;
-  }
-  .chip.sel{background:var(--bone);color:var(--ink);border-color:var(--bone);font-weight:700}
-  #obEnter{
-    display:block;width:100%;margin-top:8px;padding:16px;border-radius:12px;
-    background:var(--bone);color:var(--ink);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;
-    transition:transform .15s ease;
-  }
-  #obEnter:active{transform:scale(.98)}
-  .ob-micro{margin-top:14px;text-align:center;font-size:10px;letter-spacing:.1em;color:#57503F;text-transform:uppercase}
-
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
-  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
 <div id="stage">
   <div id="app">
 
-    <!-- push -->
     <div id="notif" role="status">
       <div class="ic">C✦</div>
       <div><div class="tt" id="notifTitle">CNFW</div><div class="bd" id="notifBody"></div></div>
@@ -369,232 +347,225 @@
 
     <main id="content">
 
-      <!-- ══════════ INÍCIO ══════════ -->
-      <section class="screen active" id="scr-home">
-        <div class="home-head">
-          <div>
-            <div class="mark">CNFW<span class="star">✦</span></div>
-            <div class="mark-sub">Circuito Nacional Fashion Week</div>
-          </div>
-        </div>
-
-        <h1 id="greet">Boa noite, KyAnn</h1>
-        <div id="greetTipo">Credencial VIP · Fortaleza</div>
-
-        <div class="hero">
-          <div class="eyebrow">Próximo evento</div>
-          <h2>Ceará Fashion Week</h2>
-          <div class="ed">8ª edição — Fortaleza · CE</div>
-          <div class="when"><span>29–30 OUT 2026</span><span>BS DESIGN</span></div>
-          <button class="btn-primary" id="goPass">Ver meu convite</button>
-        </div>
-
+      <!-- ══════════ CIRCUITO (home) ══════════ -->
+      <section class="screen active" id="scr-circuito">
+        <div class="mark">CNFW<span class="star">✦</span></div>
+        <div class="mark-sub">Circuito Nacional Fashion Week</div>
+        <p class="circ-lede">A moda brasileira em circuito. Escolha a sua cidade.</p>
+        <p class="circ-sub">Calendário 2026 · 12 cidades · datas ilustrativas exceto Brasília</p>
+        <div class="citylist" id="cityList"></div>
         <div class="sp-strip">
           <span class="lbl">Patrocinador master</span>
           <span class="sp-name" id="spStripName">Sua Marca</span>
         </div>
-
-        <hr class="hairline">
-        <div class="eyebrow">O circuito 2026 — 10 cidades</div>
-        <div class="cities" id="cityRow"></div>
-
-        <hr class="hairline">
-        <div class="eyebrow">Um app, o circuito inteiro</div>
-        <div class="why">
-          <div class="why-row"><div class="n">I</div><div>
-            <h4>Cadastro único</h4>
-            <p>Uma conta vale nas 10 cidades. A audiência do circuito, finalmente num só lugar.</p>
-          </div></div>
-          <div class="why-row"><div class="n">II</div><div>
-            <h4>O convite na palma da mão</h4>
-            <p>Cartão de embarque digital com QR — entra na carteira do celular, com a marca do patrocinador.</p>
-          </div></div>
-          <div class="why-row"><div class="n">III</div><div>
-            <h4>Push na hora certa</h4>
-            <p>Lembrete do desfile, mudança de horário, convite novo. Direto na tela de quem importa.</p>
-          </div></div>
-        </div>
-
-        <p class="foot">Protótipo funcional de demonstração<br>RCDNC Software · dados ilustrativos</p>
+        <p class="foot">Protótipo v2 · fluxo da reunião de 04/07<br>RCDNC Software · dados ilustrativos</p>
       </section>
 
-      <!-- ══════════ CONVITE ══════════ -->
+      <!-- ══════════ CIDADE ══════════ -->
+      <section class="screen" id="scr-cidade">
+        <button class="backbar" id="backCirc">← Circuito</button>
+        <div class="city-head">
+          <h1 id="ctNome">Brasília</h1>
+          <div class="cm" id="ctMeta">DF · 2ª edição · 02–03 SET</div>
+          <div class="cl" id="ctLocal">Local a divulgar · abre o circuito 2026</div>
+        </div>
+        <hr class="hairline">
+        <div class="eyebrow">Acesso ao evento</div>
+        <div class="access">
+          <button class="acc primary" id="accIngresso"><span class="ai">🎟</span><h3>Ingresso</h3><p>Compre pelo app e receba com QR</p></button>
+          <button class="acc" id="accConvidado"><span class="ai">✉</span><h3>Convidado</h3><p>Tenho um código de uma marca</p></button>
+          <button class="acc" id="accVip"><span class="ai">✦</span><h3>VIP</h3><p>Convite da organização</p></button>
+          <button class="acc" id="accImprensa"><span class="ai">📷</span><h3>Imprensa</h3><p>Credenciamento com aprovação</p></button>
+        </div>
+        <hr class="hairline">
+        <div class="eyebrow">Programação</div>
+        <div id="ctProg"></div>
+      </section>
+
+      <!-- ══════════ CONVIDADO — CÓDIGO ══════════ -->
+      <section class="screen" id="scr-codigo">
+        <button class="backbar" id="backCid1">← Voltar</button>
+        <div class="eyebrow" id="cdCity">Convidado de marca · Brasília</div>
+        <h1 style="font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15">Digite o código que você recebeu da marca</h1>
+        <div class="field" style="margin-top:18px">
+          <label for="codeInput">Código do convite</label>
+          <input id="codeInput" placeholder="FORUM-0012" autocomplete="off" autocapitalize="characters">
+        </div>
+        <button class="btn" id="btnValida">Validar código</button>
+        <p class="hint">Cada código é único e ativa um só convite. Na demonstração, qualquer código no formato <b>MARCA-0000</b> funciona (ex.: FORUM-0012).</p>
+
+        <div class="code-ok" id="codeOk">✓ Código válido — convite <b id="okSeq">0012</b> da <b id="okMarca">Fórum</b>. Complete seus dados para gerar o convite.</div>
+
+        <div id="leadForm">
+          <div class="field"><label for="fNome">Nome completo</label><input id="fNome" placeholder="Seu nome" autocomplete="off"></div>
+          <div class="field"><label for="fTel">Telefone</label><input id="fTel" placeholder="(11) 90000-0000" inputmode="tel"></div>
+          <div class="field"><label for="fEmail">E-mail</label><input id="fEmail" placeholder="voce@email.com" inputmode="email"></div>
+          <div class="field"><label for="fInsta">Instagram</label><input id="fInsta" placeholder="@seuperfil"></div>
+          <label class="lgpd"><input type="checkbox" id="fLgpd"><span>Autorizo o uso dos meus dados para comunicação do CNFW, das marcas participantes e do patrocinador do evento (LGPD).</span></label>
+          <button class="btn gold" id="btnGerar" disabled>Gerar meu convite</button>
+        </div>
+      </section>
+
+      <!-- ══════════ INGRESSO ══════════ -->
+      <section class="screen" id="scr-ingresso">
+        <button class="backbar" id="backCid2">← Voltar</button>
+        <div class="eyebrow" id="txCity">Ingresso · Brasília</div>
+        <h1 style="font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15">Garanta o seu lugar</h1>
+        <div class="tix" style="margin-top:16px">
+          <button class="tk sel" data-cat="PISTA" data-preco="120"><span><span class="tn">Pista</span><div class="td">1º lote · acesso aos desfiles</div></span><span class="tp">R$ 120</span></button>
+          <button class="tk" data-cat="LOUNGE" data-preco="240"><span><span class="tn">Lounge</span><div class="td">1º lote · lounge + desfiles</div></span><span class="tp">R$ 240</span></button>
+        </div>
+        <div class="field"><label for="tNome">Nome do titular</label><input id="tNome" placeholder="Seu nome" autocomplete="off"></div>
+        <div class="field"><label for="tEmail">E-mail</label><input id="tEmail" placeholder="voce@email.com" inputmode="email"></div>
+        <button class="btn gold" id="btnPagar">Pagar com PIX · <span id="pgValor">R$ 120</span></button>
+        <p class="hint">Valores ilustrativos. No app final: PIX e cartão, com recibo por e-mail.</p>
+        <div class="paybox" id="payBox">
+          <div class="qr"><img alt="QR PIX simulado" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2733%27%20height%3D%2733%27%20class%3D%27segno%27%3E%3Cpath%20class%3D%27qrline%27%20stroke%3D%27%230a0a0a%27%20d%3D%27M0%200.5h7m2%200h1m2%200h1m1%200h2m3%200h1m2%200h2m2%200h7m-33%201h1m5%200h1m1%200h2m3%200h2m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m5%200h1m-33%201h1m1%200h3m1%200h1m1%200h3m1%200h2m2%200h1m2%200h4m3%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m1%200h3m4%200h1m2%200h2m3%200h2m1%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m2%200h1m2%200h2m1%200h1m2%200h2m1%200h4m1%200h1m1%200h3m1%200h1m-33%201h1m5%200h1m2%200h3m1%200h1m2%200h3m1%200h2m4%200h1m5%200h1m-33%201h7m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h7m-25%201h4m2%200h1m3%200h3m1%200h2m-24%201h1m5%200h1m1%200h1m1%200h2m1%200h1m1%200h1m1%200h1m3%200h2m2%200h2m2%200h3m-31%201h4m5%200h1m3%200h1m6%200h3m2%200h4m1%200h1m-32%201h1m1%200h1m1%200h1m1%200h1m1%200h1m3%200h1m2%200h1m2%200h1m2%200h1m5%200h2m-29%201h2m2%200h1m3%200h1m2%200h2m1%200h1m1%200h1m1%200h3m3%200h2m3%200h2m1%200h1m-33%201h1m1%200h1m1%200h3m3%200h10m2%200h5m1%200h3m1%200h1m-28%201h1m1%200h4m3%200h1m1%200h3m1%200h1m1%200h1m2%200h3m2%200h1m-30%201h1m1%200h1m2%200h3m1%200h5m7%200h1m2%200h1m3%200h1m1%200h1m-31%201h1m1%200h1m3%200h1m2%200h3m1%200h2m2%200h3m1%200h1m1%200h3m2%200h3m-32%201h2m2%200h3m1%200h2m1%200h4m1%200h1m4%200h3m1%200h1m4%200h1m-29%201h1m1%200h2m2%200h3m1%200h3m1%200h2m2%200h1m1%200h3m2%200h1m1%200h2m-31%201h3m3%200h4m2%200h1m1%200h3m2%200h1m3%200h4m2%200h1m2%200h1m-31%201h1m1%200h1m3%200h2m1%200h2m1%200h1m1%200h3m1%200h1m1%200h2m2%200h1m2%200h2m-31%201h2m1%200h2m1%200h1m1%200h2m6%200h1m2%200h4m1%200h2m2%200h3m1%200h1m-33%201h1m1%200h2m1%200h1m2%200h2m1%200h3m2%200h1m1%200h1m6%200h1m2%200h1m1%200h1m1%200h1m-33%201h1m2%200h1m2%200h1m1%200h2m1%200h1m2%200h4m4%200h1m2%200h1m2%200h4m-32%201h1m4%200h1m1%200h1m2%200h2m1%200h2m3%200h2m2%200h3m3%200h1m1%200h2m-32%201h2m1%200h1m2%200h1m2%200h2m2%200h1m1%200h1m1%200h1m1%200h2m1%200h8m2%200h1m-25%201h5m1%200h3m1%200h2m2%200h3m3%200h5m-33%201h7m3%200h3m2%200h1m2%200h1m2%200h1m1%200h2m1%200h1m1%200h2m-30%201h1m5%200h1m2%200h1m1%200h1m1%200h2m1%200h1m2%200h1m3%200h2m3%200h1m1%200h3m-33%201h1m1%200h3m1%200h1m3%200h1m2%200h1m1%200h1m2%200h1m1%200h3m1%200h5m2%200h2m-33%201h1m1%200h3m1%200h1m2%200h3m2%200h1m1%200h2m1%200h1m2%200h1m6%200h1m1%200h2m-33%201h1m1%200h3m1%200h1m2%200h3m1%200h2m1%200h5m1%200h1m2%200h1m2%200h1m1%200h3m-33%201h1m5%200h1m2%200h2m3%200h3m6%200h4m1%200h3m-31%201h7m1%200h2m1%200h1m1%200h1m2%200h1m3%200h1m2%200h2m3%200h1m1%200h2%27%2F%3E%3C%2Fsvg%3E"></div>
+          <div class="st" id="paySt">PIX simulado · aguardando pagamento…</div>
+        </div>
+      </section>
+
+      <!-- ══════════ MEU CONVITE ══════════ -->
       <section class="screen" id="scr-pass">
-        <div class="eyebrow">Sua credencial · Ceará Fashion Week</div>
+        <div class="eyebrow" id="passEyebrow">Meu acesso</div>
 
-        <div class="pass">
-          <div class="pass-top">
-            <div>
-              <div class="mark">CNFW<span class="star">✦</span></div>
-              <div class="mark-sub">Fashion Week</div>
-            </div>
-            <div class="pass-sp">
-              <span class="lbl">Apresentado por</span>
-              <span class="sp-name" id="passSp">Sua Marca</span>
-            </div>
-          </div>
-
-          <div class="pass-name-blk">
-            <span class="lbl">Convidado(a)</span>
-            <div id="passName">KyAnn Kartz</div>
-            <span class="cred-chip vip" id="passCred">VIP</span>
-          </div>
-
-          <div class="pass-grid">
-            <div class="pf"><div class="lbl">Cidade</div><div class="v">FOR</div></div>
-            <div class="pf"><div class="lbl">Data</div><div class="v">29 OUT</div></div>
-            <div class="pf"><div class="lbl">Abertura</div><div class="v">17H00</div></div>
-            <div class="pf"><div class="lbl">Entrada</div><div class="v">VIP</div></div>
-            <div class="pf"><div class="lbl">Fila</div><div class="v">A</div></div>
-            <div class="pf"><div class="lbl">Assento</div><div class="v">03</div></div>
-          </div>
-          <div class="pass-local">BS Design · Av. Des. Moreira 1300 — Fortaleza</div>
-
-          <div class="perf"></div>
-
-          <div class="pass-qr">
-            <div class="qr-box"><img alt="QR code da credencial" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2733%27%20height%3D%2733%27%20class%3D%27segno%27%3E%3Cpath%20class%3D%27qrline%27%20stroke%3D%27%230a0a0a%27%20d%3D%27M0%200.5h7m2%200h1m2%200h1m1%200h2m3%200h1m2%200h2m2%200h7m-33%201h1m5%200h1m1%200h2m3%200h2m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m5%200h1m-33%201h1m1%200h3m1%200h1m1%200h3m1%200h2m2%200h1m2%200h4m3%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m1%200h3m4%200h1m2%200h2m3%200h2m1%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m2%200h1m2%200h2m1%200h1m2%200h2m1%200h4m1%200h1m1%200h3m1%200h1m-33%201h1m5%200h1m2%200h3m1%200h1m2%200h3m1%200h2m4%200h1m5%200h1m-33%201h7m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h7m-25%201h4m2%200h1m3%200h3m1%200h2m-24%201h1m5%200h1m1%200h1m1%200h2m1%200h1m1%200h1m1%200h1m3%200h2m2%200h2m2%200h3m-31%201h4m5%200h1m3%200h1m6%200h3m2%200h4m1%200h1m-32%201h1m1%200h1m1%200h1m1%200h1m1%200h1m3%200h1m2%200h1m2%200h1m2%200h1m5%200h2m-29%201h2m2%200h1m3%200h1m2%200h2m1%200h1m1%200h1m1%200h3m3%200h2m3%200h2m1%200h1m-33%201h1m1%200h1m1%200h3m3%200h10m2%200h5m1%200h3m1%200h1m-28%201h1m1%200h4m3%200h1m1%200h3m1%200h1m1%200h1m2%200h3m2%200h1m-30%201h1m1%200h1m2%200h3m1%200h5m7%200h1m2%200h1m3%200h1m1%200h1m-31%201h1m1%200h1m3%200h1m2%200h3m1%200h2m2%200h3m1%200h1m1%200h3m2%200h3m-32%201h2m2%200h3m1%200h2m1%200h4m1%200h1m4%200h3m1%200h1m4%200h1m-29%201h1m1%200h2m2%200h3m1%200h3m1%200h2m2%200h1m1%200h3m2%200h1m1%200h2m-31%201h3m3%200h4m2%200h1m1%200h3m2%200h1m3%200h4m2%200h1m2%200h1m-31%201h1m1%200h1m3%200h2m1%200h2m1%200h1m1%200h3m1%200h1m1%200h2m2%200h1m2%200h2m-31%201h2m1%200h2m1%200h1m1%200h2m6%200h1m2%200h4m1%200h2m2%200h3m1%200h1m-33%201h1m1%200h2m1%200h1m2%200h2m1%200h3m2%200h1m1%200h1m6%200h1m2%200h1m1%200h1m1%200h1m-33%201h1m2%200h1m2%200h1m1%200h2m1%200h1m2%200h4m4%200h1m2%200h1m2%200h4m-32%201h1m4%200h1m1%200h1m2%200h2m1%200h2m3%200h2m2%200h3m3%200h1m1%200h2m-32%201h2m1%200h1m2%200h1m2%200h2m2%200h1m1%200h1m1%200h1m1%200h2m1%200h8m2%200h1m-25%201h5m1%200h3m1%200h2m2%200h3m3%200h5m-33%201h7m3%200h3m2%200h1m2%200h1m2%200h1m1%200h2m1%200h1m1%200h2m-30%201h1m5%200h1m2%200h1m1%200h1m1%200h2m1%200h1m2%200h1m3%200h2m3%200h1m1%200h3m-33%201h1m1%200h3m1%200h1m3%200h1m2%200h1m1%200h1m2%200h1m1%200h3m1%200h5m2%200h2m-33%201h1m1%200h3m1%200h1m2%200h3m2%200h1m1%200h2m1%200h1m2%200h1m6%200h1m1%200h2m-33%201h1m1%200h3m1%200h1m2%200h3m1%200h2m1%200h5m1%200h1m2%200h1m2%200h1m1%200h3m-33%201h1m5%200h1m2%200h2m3%200h3m6%200h4m1%200h3m-31%201h7m1%200h2m1%200h1m1%200h1m2%200h1m3%200h1m2%200h2m3%200h1m1%200h2%27%2F%3E%3C%2Fsvg%3E"></div>
-            <div class="qr-meta">
-              <div class="tok">TOK-8F3A-K9Q2</div>
-              <div>CFW26 · FORTALEZA</div>
-              <div class="sig">✓ assinatura verificada</div>
-            </div>
-          </div>
+        <div class="empty" id="passEmpty">
+          <div class="e1">Você ainda não ativou um convite</div>
+          <p>Escolha uma cidade no circuito e entre como convidado de marca, VIP, imprensa — ou compre seu ingresso.</p>
+          <button class="btn" id="emptyGo" style="max-width:260px;margin:0 auto">Ver o circuito</button>
         </div>
 
-        <div class="wallet">
-          <button id="wApple">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.05 12.54c-.03-2.6 2.13-3.85 2.22-3.9-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.8 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.24 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.02 2.29-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.93-.03-.01-2.72-1.04-2.75-4.13zM14.44 4.9c.71-.86 1.19-2.06 1.06-3.25-1.02.04-2.26.68-2.99 1.54-.66.76-1.23 1.98-1.08 3.15 1.14.09 2.3-.58 3.01-1.44z"/></svg>
-            Apple Wallet
-          </button>
-          <button id="wGoogle">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M21.35 11.1H12v2.9h5.35c-.5 2.45-2.6 3.86-5.35 3.86A5.86 5.86 0 0 1 6.14 12 5.86 5.86 0 0 1 12 6.14c1.4 0 2.68.5 3.68 1.44l2.17-2.17A8.93 8.93 0 0 0 12 3a9 9 0 1 0 0 18c5.2 0 8.65-3.66 8.65-8.8 0-.38-.03-.74-.1-1.1z"/></svg>
-            Google Wallet
-          </button>
+        <div id="passWrap" style="display:none">
+          <div class="pass">
+            <div class="pass-top">
+              <div>
+                <div class="mark">CNFW<span class="star">✦</span></div>
+                <div class="mark-sub">Fashion Week</div>
+              </div>
+              <div class="pass-sp">
+                <span class="lbl">Apresentado por</span>
+                <span class="sp-name" id="passSp">Sua Marca</span>
+              </div>
+            </div>
+            <div class="pass-name-blk">
+              <span class="lbl" id="passRole">Convidado(a)</span>
+              <div id="passName">—</div>
+              <span class="cred-chip conv" id="passChip">CONVIDADO</span>
+            </div>
+            <div class="pass-grid">
+              <div class="pf"><div class="lbl">Cidade</div><div class="v" id="pgCid">BSB</div></div>
+              <div class="pf"><div class="lbl">Data</div><div class="v" id="pgData">02 SET</div></div>
+              <div class="pf"><div class="lbl">Abertura</div><div class="v">19H00</div></div>
+              <div class="pf"><div class="lbl">Entrada</div><div class="v" id="pgEnt">GERAL</div></div>
+              <div class="pf"><div class="lbl">Código</div><div class="v" id="pgCod">—</div></div>
+              <div class="pf"><div class="lbl">Tipo</div><div class="v" id="pgTipo">—</div></div>
+            </div>
+            <div class="pass-local" id="pgLocal">Local a divulgar</div>
+            <div class="perf"></div>
+            <div class="pass-qr">
+              <div class="qr-box"><img alt="QR code da credencial" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2733%27%20height%3D%2733%27%20class%3D%27segno%27%3E%3Cpath%20class%3D%27qrline%27%20stroke%3D%27%230a0a0a%27%20d%3D%27M0%200.5h7m2%200h1m2%200h1m1%200h2m3%200h1m2%200h2m2%200h7m-33%201h1m5%200h1m1%200h2m3%200h2m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m5%200h1m-33%201h1m1%200h3m1%200h1m1%200h3m1%200h2m2%200h1m2%200h4m3%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m1%200h3m4%200h1m2%200h2m3%200h2m1%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m2%200h1m2%200h2m1%200h1m2%200h2m1%200h4m1%200h1m1%200h3m1%200h1m-33%201h1m5%200h1m2%200h3m1%200h1m2%200h3m1%200h2m4%200h1m5%200h1m-33%201h7m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h7m-25%201h4m2%200h1m3%200h3m1%200h2m-24%201h1m5%200h1m1%200h1m1%200h2m1%200h1m1%200h1m1%200h1m3%200h2m2%200h2m2%200h3m-31%201h4m5%200h1m3%200h1m6%200h3m2%200h4m1%200h1m-32%201h1m1%200h1m1%200h1m1%200h1m1%200h1m3%200h1m2%200h1m2%200h1m2%200h1m5%200h2m-29%201h2m2%200h1m3%200h1m2%200h2m1%200h1m1%200h1m1%200h3m3%200h2m3%200h2m1%200h1m-33%201h1m1%200h1m1%200h3m3%200h10m2%200h5m1%200h3m1%200h1m-28%201h1m1%200h4m3%200h1m1%200h3m1%200h1m1%200h1m2%200h3m2%200h1m-30%201h1m1%200h1m2%200h3m1%200h5m7%200h1m2%200h1m3%200h1m1%200h1m-31%201h1m1%200h1m3%200h1m2%200h3m1%200h2m2%200h3m1%200h1m1%200h3m2%200h3m-32%201h2m2%200h3m1%200h2m1%200h4m1%200h1m4%200h3m1%200h1m4%200h1m-29%201h1m1%200h2m2%200h3m1%200h3m1%200h2m2%200h1m1%200h3m2%200h1m1%200h2m-31%201h3m3%200h4m2%200h1m1%200h3m2%200h1m3%200h4m2%200h1m2%200h1m-31%201h1m1%200h1m3%200h2m1%200h2m1%200h1m1%200h3m1%200h1m1%200h2m2%200h1m2%200h2m-31%201h2m1%200h2m1%200h1m1%200h2m6%200h1m2%200h4m1%200h2m2%200h3m1%200h1m-33%201h1m1%200h2m1%200h1m2%200h2m1%200h3m2%200h1m1%200h1m6%200h1m2%200h1m1%200h1m1%200h1m-33%201h1m2%200h1m2%200h1m1%200h2m1%200h1m2%200h4m4%200h1m2%200h1m2%200h4m-32%201h1m4%200h1m1%200h1m2%200h2m1%200h2m3%200h2m2%200h3m3%200h1m1%200h2m-32%201h2m1%200h1m2%200h1m2%200h2m2%200h1m1%200h1m1%200h1m1%200h2m1%200h8m2%200h1m-25%201h5m1%200h3m1%200h2m2%200h3m3%200h5m-33%201h7m3%200h3m2%200h1m2%200h1m2%200h1m1%200h2m1%200h1m1%200h2m-30%201h1m5%200h1m2%200h1m1%200h1m1%200h2m1%200h1m2%200h1m3%200h2m3%200h1m1%200h3m-33%201h1m1%200h3m1%200h1m3%200h1m2%200h1m1%200h1m2%200h1m1%200h3m1%200h5m2%200h2m-33%201h1m1%200h3m1%200h1m2%200h3m2%200h1m1%200h2m1%200h1m2%200h1m6%200h1m1%200h2m-33%201h1m1%200h3m1%200h1m2%200h3m1%200h2m1%200h5m1%200h1m2%200h1m2%200h1m1%200h3m-33%201h1m5%200h1m2%200h2m3%200h3m6%200h4m1%200h3m-31%201h7m1%200h2m1%200h1m1%200h1m2%200h1m3%200h1m2%200h2m3%200h1m1%200h2%27%2F%3E%3C%2Fsvg%3E"></div>
+              <div class="qr-meta">
+                <div class="tok" id="qrTok">TOK-8F3A-K9Q2</div>
+                <div id="qrSub">CFW26 · BRASÍLIA</div>
+                <div class="sig">✓ assinatura verificada</div>
+              </div>
+            </div>
+          </div>
+          <div class="wallet">
+            <button id="wApple">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.05 12.54c-.03-2.6 2.13-3.85 2.22-3.9-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.8 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.24 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.02 2.29-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.93-.03-.01-2.72-1.04-2.75-4.13zM14.44 4.9c.71-.86 1.19-2.06 1.06-3.25-1.02.04-2.26.68-2.99 1.54-.66.76-1.23 1.98-1.08 3.15 1.14.09 2.3-.58 3.01-1.44z"/></svg>
+              Apple Wallet
+            </button>
+            <button id="wGoogle">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M21.35 11.1H12v2.9h5.35c-.5 2.45-2.6 3.86-5.35 3.86A5.86 5.86 0 0 1 6.14 12 5.86 5.86 0 0 1 12 6.14c1.4 0 2.68.5 3.68 1.44l2.17-2.17A8.93 8.93 0 0 0 12 3a9 9 0 1 0 0 18c5.2 0 8.65-3.66 8.65-8.8 0-.38-.03-.74-.1-1.1z"/></svg>
+              Google Wallet
+            </button>
+          </div>
+          <p class="pass-note">Este QR é o seu acesso na portaria — assinado e de uso único. Você receberá um lembrete algumas horas antes do evento.</p>
         </div>
-
-        <p class="pass-note">No app final, o passe entra na carteira do celular — e este mesmo QR faz o check-in na portaria. Token assinado: print ou cópia não passam.</p>
       </section>
 
-      <!-- ══════════ AGENDA ══════════ -->
-      <section class="screen" id="scr-agenda">
-        <div class="eyebrow">Programação · Ceará Fashion Week</div>
-        <div class="days">
-          <button class="day on" data-day="0">Sex · 29 out</button>
-          <button class="day" data-day="1">Sáb · 30 out</button>
+      <!-- ══════════ PAINEL DA MARCA ══════════ -->
+      <section class="screen" id="scr-marca">
+        <div class="eyebrow">Painel da marca · demonstração</div>
+        <div class="m-head">
+          <h2>Fórum</h2>
+          <div class="cm">Ribeirão Preto FW · cota com 50 convites</div>
         </div>
-        <div id="agList"></div>
-        <p class="ag-hint">Toque na estrela e o app te lembra por push 30 minutos antes do desfile.</p>
+        <div class="stats">
+          <div class="stat"><div class="k">Convites da cota</div><div class="v">50</div></div>
+          <div class="stat live"><div class="k">Ativados</div><div class="v" id="mAtv">23</div></div>
+          <div class="stat"><div class="k">Ativação</div><div class="v" id="mPct">46<small>%</small></div></div>
+        </div>
+        <div class="progress"><i id="mBar" style="width:46%"></i></div>
+        <div class="plabel">A marca distribui os códigos; cada convidado ativa o seu no app.</div>
+        <hr class="hairline">
+        <div class="eyebrow">Códigos</div>
+        <div class="codes" id="mCodes"></div>
+        <button class="btn" id="btnCopiar" style="margin-top:14px">Copiar os 50 códigos</button>
+        <p class="m-note">Cada ativação captura nome, contato e Instagram (com consentimento) — leads para a marca e para o circuito. Substitui as pulseiras e a lista de papel.</p>
       </section>
 
-      <!-- ══════════ PORTARIA ══════════ -->
-      <section class="screen" id="scr-staff">
-        <div class="eyebrow">Modo organização · Portaria</div>
-
+      <!-- ══════════ ORGANIZAÇÃO ══════════ -->
+      <section class="screen" id="scr-org">
+        <div class="eyebrow">Organização · Portaria</div>
         <div class="scanner">
           <div class="scan-corners"><i></i><i></i><i></i><i></i></div>
           <div class="scan-line"></div>
           <div class="scan-hint">Aponte para o QR do convite</div>
         </div>
         <button class="btn-scan" id="scanBtn">Simular leitura de QR</button>
-
         <div class="scan-res" id="scanRes">
           <div class="st" id="resSt"></div>
           <div class="who" id="resWho"></div>
           <div class="det" id="resDet"></div>
         </div>
-
-        <div class="stats">
-          <div class="stat"><div class="k">Convites emitidos</div><div class="v">1.500</div></div>
-          <div class="stat live"><div class="k">Check-ins</div><div class="v" id="statCk">861</div></div>
-          <div class="stat"><div class="k">Presença</div><div class="v" id="statPct">57<small>%</small></div></div>
+        <div class="stats" style="margin-top:18px">
+          <div class="stat"><div class="k">Acessos emitidos</div><div class="v">1.480</div></div>
+          <div class="stat live" style="border-color:#232A18"><div class="k">Check-ins</div><div class="v" id="statCk" style="color:var(--acid)">861</div></div>
+          <div class="stat"><div class="k">Presença</div><div class="v" id="statPct">58<small>%</small></div></div>
         </div>
-
-        <p class="staff-note">Funciona com a internet instável do evento: o leitor valida a assinatura do QR offline e sincroniza depois. Números atualizam ao vivo no painel da produção.</p>
+        <hr class="hairline">
+        <div class="eyebrow">Comparecimento por marca · exemplo pós-evento</div>
+        <div class="brandbars" id="brandBars"></div>
+        <p class="org-note">É este relatório que renova a cota: a marca vê exatamente o que o patrocínio gerou — convites ativados, presença real e leads captados.</p>
       </section>
 
     </main>
 
-    <!-- tab bar -->
     <nav id="tabbar">
-      <button class="tab on" data-scr="scr-home">
-        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-        Início<span class="dot"></span>
+      <button class="tab on" data-scr="scr-circuito">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+        Circuito<span class="dot"></span>
       </button>
       <button class="tab" data-scr="scr-pass">
         <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 12h4m2 0h1m-1-7v14"/></svg>
         Convite<span class="dot"></span>
       </button>
-      <button class="tab" data-scr="scr-agenda">
-        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4m8-4v4"/></svg>
-        Agenda<span class="dot"></span>
+      <button class="tab" data-scr="scr-marca">
+        <svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg>
+        Marca<span class="dot"></span>
       </button>
-      <button class="tab" data-scr="scr-staff">
+      <button class="tab" data-scr="scr-org">
         <svg viewBox="0 0 24 24"><path d="M4 4h5v5H4zM15 4h5v5h-5zM4 15h5v5H4z"/><path d="M15 15h2v2h-2zM19 15h1v1h-1zM15 19h1v1h-1zM18 18h2v2h-2z"/></svg>
-        Portaria<span class="dot"></span>
+        Organização<span class="dot"></span>
       </button>
     </nav>
 
-    <!-- demo controls -->
     <button id="fab" aria-label="Controles da demonstração">✦</button>
     <div id="demoPanel">
       <button id="demoClose" aria-label="Fechar">×</button>
       <h3>Controles da demonstração</h3>
-      <div class="dp-field"><label for="dNome">Nome do convidado</label><input id="dNome" value="KyAnn Kartz"></div>
       <div class="dp-field"><label for="dSp">Patrocinador master</label><input id="dSp" placeholder="Sua Marca"></div>
-      <div class="dp-field"><label for="dCred">Credencial</label>
-        <select id="dCred">
-          <option value="VIP" selected>VIP</option>
-          <option value="IMPRENSA">Imprensa</option>
-          <option value="COMPRADOR">Comprador(a)</option>
-        </select>
-      </div>
       <div class="dp-row">
-        <button id="dPush">Enviar push de teste</button>
+        <button id="dPush">Push: lembrete de evento</button>
         <button id="dReset">Reiniciar demo</button>
       </div>
     </div>
 
     <div id="toast" role="status"></div>
-
-    <!-- onboarding -->
-    <div id="ob">
-      <div class="ob-logo">
-        <div class="mark">CNFW<span class="star">✦</span></div>
-        <span class="mark-sub">Circuito Nacional Fashion Week</span>
-        <p class="ob-tag">O circuito inteiro no seu bolso — convite, agenda e acesso, em 10 cidades.</p>
-      </div>
-      <div class="ob-card">
-        <div class="ob-field">
-          <label for="obName">Seu nome</label>
-          <input id="obName" value="KyAnn Kartz" autocomplete="off">
-        </div>
-        <div class="ob-field">
-          <span class="lbl">Credencial</span>
-          <div class="chips" id="obCred">
-            <button class="chip sel" data-v="VIP">VIP</button>
-            <button class="chip" data-v="IMPRENSA">Imprensa</button>
-            <button class="chip" data-v="COMPRADOR">Comprador(a)</button>
-            <button class="chip" data-v="PÚBLICO">Público</button>
-          </div>
-        </div>
-        <div class="ob-field">
-          <span class="lbl">Sua cidade no circuito</span>
-          <div class="chips" id="obCity">
-            <button class="chip sel" data-v="Fortaleza">Fortaleza</button>
-            <button class="chip" data-v="Ribeirão Preto">Ribeirão Preto</button>
-            <button class="chip" data-v="Florianópolis">Florianópolis</button>
-            <button class="chip" data-v="São Luís">São Luís</button>
-            <button class="chip" data-v="+ 6 cidades">+ 6</button>
-          </div>
-        </div>
-        <button id="obEnter">Criar minha conta</button>
-        <p class="ob-micro">Demonstração — nenhum dado é enviado</p>
-      </div>
-    </div>
-
   </div>
-  <p id="stageNote">CNFW App · protótipo interativo — RCDNC Software</p>
+  <p id="stageNote">CNFW App · protótipo v2 — RCDNC Software</p>
 </div>
 
 <script>
@@ -602,250 +573,358 @@
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
 
+  /* ── estado ── */
   var state = {
-    nome:"KyAnn Kartz", cred:"VIP", cidade:"Fortaleza",
-    sp:"", fav:{}, ck:861, EMIT:1500, scanN:0, day:0
+    sp:"", cityK:"bsb", pass:null, ck:861, EMIT:1480, scanN:0, tkCat:"PISTA", tkPreco:120
   };
-  var SP_DEFAULT = "Sua Marca";
-  function spName(){ return (state.sp && state.sp.trim()) ? state.sp.trim() : SP_DEFAULT; }
+  function spName(){ return (state.sp && state.sp.trim()) ? state.sp.trim() : "Sua Marca"; }
 
-  /* ── dados demo ── */
-  var CITIES = [
-    ["Fortaleza","CE","out"],["Recife","PE","set"],["Salvador","BA","jun"],
-    ["Brasília","DF","abr"],["Florianópolis","SC","ago"],["Porto Alegre","RS","ago"],
-    ["São Luís","MA","out"],["Campo Grande","MS","mai"],["Ribeirão Preto","SP","nov"],["Palmas","TO","jul"]
+  /* ── dados ── */
+  var CIDADES = [
+    {k:"bsb", n:"Brasília",       uf:"DF", ed:"2ª edição", d:"02–03 SET", conf:true,  hot:"Abre o circuito", local:"Local a divulgar"},
+    {k:"pmw", n:"Palmas",         uf:"TO", ed:"4ª edição", d:"SET"},
+    {k:"for", n:"Fortaleza",      uf:"CE", ed:"8ª edição", d:"OUT"},
+    {k:"slz", n:"São Luís",       uf:"MA", ed:"7ª edição", d:"OUT"},
+    {k:"rec", n:"Recife",         uf:"PE", ed:"2ª edição", d:"OUT"},
+    {k:"cgr", n:"Campo Grande",   uf:"MS", ed:"5ª edição", d:"OUT"},
+    {k:"cba", n:"Cuiabá",         uf:"MT", ed:"",          d:"NOV"},
+    {k:"rao", n:"Ribeirão Preto", uf:"SP", ed:"5ª edição", d:"NOV"},
+    {k:"fln", n:"Florianópolis",  uf:"SC", ed:"4ª edição", d:"NOV"},
+    {k:"poa", n:"Porto Alegre",   uf:"RS", ed:"4ª edição", d:"NOV"},
+    {k:"bel", n:"Belém",          uf:"PA", ed:"",          d:"NOV"},
+    {k:"ssa", n:"Salvador",       uf:"BA", ed:"3ª edição", d:"DEZ", hot:"Encerra o circuito"}
   ];
-  var AGENDA = [
-    [ // sex 29
-      {t:"17:00", n:"Abertura oficial",        k:"Cerimônia · Sala principal"},
-      {t:"18:00", n:"Desfile Handara",         k:"Runway · Sala principal"},
-      {t:"19:00", n:"Talk Fashion",            k:"Moda & indústria · Lounge"},
-      {t:"20:00", n:"Desfile John John",       k:"Runway · Sala principal"},
-      {t:"21:00", n:"__SP__",                  k:"Runway master · Sala principal", sp:true},
-      {t:"22:30", n:"After party",             k:"Música ao vivo · Rooftop"}
-    ],
-    [ // sáb 30
-      {t:"16:00", n:"Pop-up store",            k:"Marcas do circuito · Foyer"},
-      {t:"18:00", n:"Desfile Samarella",       k:"Runway · Sala principal"},
-      {t:"19:00", n:"Desfile Kallil Nepomuceno",k:"Runway · Sala principal"},
-      {t:"20:00", n:"Novos talentos",          k:"Concurso · estudantes de moda"},
-      {t:"21:00", n:"Desfile Forum",           k:"Runway de encerramento"}
-    ]
+  var SIGLA = {bsb:"BSB",pmw:"PMW","for":"FOR",slz:"SLZ",rec:"REC",cgr:"CGR",cba:"CBA",rao:"RAO",fln:"FLN",poa:"POA",bel:"BEL",ssa:"SSA"};
+  var PROG_BSB = [
+    {dia:"TER · 02 SET", itens:[
+      {t:"19:00", n:"Abertura oficial",        k:"Cerimônia · Sala principal"},
+      {t:"20:00", n:"Desfile Patrícia Bonaldi",k:"Runway · Sala principal"},
+      {t:"21:00", n:"Desfile Ricardo Almeida", k:"Runway · Sala principal"},
+      {t:"22:00", n:"__SP__",                  k:"Runway master · Sala principal", sp:true}
+    ]},
+    {dia:"QUA · 03 SET", itens:[
+      {t:"19:00", n:"Talk Fashion",            k:"Moda & mercado · Lounge"},
+      {t:"20:00", n:"Desfile Lenny Maia",      k:"Runway · Sala principal"},
+      {t:"21:00", n:"Novos talentos",          k:"Concurso · estudantes de moda"},
+      {t:"22:00", n:"Desfile de encerramento", k:"Runway · Sala principal"}
+    ]}
+  ];
+  var MARCAS_DEMO = ["Fórum","John John","Lez a Lez","Patrícia Bonaldi"];
+  var COMPARECIMENTO = [
+    {m:"Patrícia Bonaldi", a:44, t:50},
+    {m:"Fórum",            a:41, t:50},
+    {m:"John John",        a:38, t:50},
+    {m:"Lez a Lez",        a:27, t:50}
+  ];
+  var CODES_DEMO = [
+    {c:"FORUM-0001", who:"Maria Souza",  on:true},
+    {c:"FORUM-0002", who:"",             on:false},
+    {c:"FORUM-0003", who:"Carla Lima",   on:true},
+    {c:"FORUM-0004", who:"",             on:false},
+    {c:"FORUM-0005", who:"Pedro Naves",  on:true},
+    {c:"FORUM-0006", who:"",             on:false}
   ];
 
   /* ── helpers ── */
-  var toastTimer = null;
-  function toast(msg){
-    var t = $("toast"); t.textContent = msg; t.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2800);
-  }
-  var notifTimer = null;
-  function push(title, body){
-    $("notifTitle").textContent = title;
-    $("notifBody").textContent = body;
-    var n = $("notif"); n.classList.add("show");
-    clearTimeout(notifTimer);
-    notifTimer = setTimeout(function(){ n.classList.remove("show"); }, 5200);
-  }
-  $("notif").addEventListener("click", function(){
-    $("notif").classList.remove("show");
-    showScreen("scr-agenda");
-  });
-
-  function greetWord(){
-    var h = new Date().getHours();
-    return h < 12 ? "Bom dia" : (h < 18 ? "Boa tarde" : "Boa noite");
-  }
-  function firstName(s){ return (s.trim().split(/\s+/)[0] || "convidado"); }
-
-  /* ── navegação ── */
-  function showScreen(id){
-    var scrs = document.querySelectorAll(".screen");
-    for (var i=0;i<scrs.length;i++) scrs[i].classList.toggle("active", scrs[i].id===id);
-    var tabs = document.querySelectorAll(".tab");
-    for (var j=0;j<tabs.length;j++) tabs[j].classList.toggle("on", tabs[j].getAttribute("data-scr")===id);
-    var act = document.getElementById(id);
-    if (act) act.scrollTop = 0;
-  }
-  (function(){
-    var tabs = document.querySelectorAll(".tab");
-    for (var i=0;i<tabs.length;i++){
-      tabs[i].addEventListener("click", function(){ showScreen(this.getAttribute("data-scr")); });
-    }
-  })();
-  $("goPass").addEventListener("click", function(){ showScreen("scr-pass"); });
-
-  /* ── render ── */
-  function renderIdentity(){
-    $("greet").textContent = greetWord() + ", " + firstName(state.nome);
-    $("greetTipo").textContent = "Credencial " + state.cred + " · " + state.cidade;
-    $("passName").textContent = state.nome;
-    var chip = $("passCred");
-    chip.textContent = state.cred;
-    chip.className = "cred-chip " + state.cred.toLowerCase().replace(/[^a-z]/g,"");
-    if (state.cred === "VIP") chip.classList.add("vip");
-  }
-  function renderSponsor(){
-    $("spStripName").textContent = spName();
-    $("passSp").textContent = spName();
-    renderAgenda();
-  }
-  function renderCities(){
-    var row = $("cityRow"); row.innerHTML = "";
-    CITIES.forEach(function(c){
-      var b = document.createElement("button");
-      b.className = "city" + (c[0]===state.cidade ? " on" : "");
-      b.innerHTML = c[0] + '<span class="uf">' + c[1] + " · " + c[2] + "</span>";
-      b.addEventListener("click", function(){
-        if (c[0]===state.cidade) { showScreen("scr-pass"); return; }
-        toast("Na versão final: agenda e convites de " + c[0] + " na mesma conta.");
-      });
-      row.appendChild(b);
-    });
-  }
-  function renderAgenda(){
-    var list = $("agList"); list.innerHTML = "";
-    AGENDA[state.day].forEach(function(item, idx){
-      var key = state.day + ":" + idx;
-      var row = document.createElement("div"); row.className = "ag-item";
-      var title = item.sp ? ('Desfile <span class="sp-tag">' + escapeHtml(spName()) + "</span>") : escapeHtml(item.n);
-      row.innerHTML =
-        '<div class="ag-time">' + item.t + "</div>" +
-        '<div class="ag-main"><div class="ag-title">' + title + '</div>' +
-        '<div class="ag-kind">' + escapeHtml(item.k) + "</div></div>";
-      var fav = document.createElement("button");
-      fav.className = "fav" + (state.fav[key] ? " on" : "");
-      fav.setAttribute("aria-label","Ativar lembrete");
-      fav.textContent = state.fav[key] ? "★" : "☆";
-      fav.addEventListener("click", function(){
-        state.fav[key] = !state.fav[key];
-        fav.classList.toggle("on", state.fav[key]);
-        fav.textContent = state.fav[key] ? "★" : "☆";
-        if (state.fav[key]){
-          var nome = item.sp ? ("Desfile " + spName()) : item.n;
-          toast("Lembrete ativado — push 30 min antes.");
-          setTimeout(function(){
-            push("Começa em 30 minutos", nome + " · Sala principal — bom desfile ✦");
-          }, 4500);
-        }
-      });
-      row.appendChild(fav);
-      list.appendChild(row);
-    });
-  }
   function escapeHtml(s){
     return String(s).replace(/[&<>"']/g, function(ch){
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
     });
   }
+  var toastTimer=null;
+  function toast(msg){
+    var t=$("toast"); t.textContent=msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},2900);
+  }
+  var notifTimer=null;
+  function push(title,body){
+    $("notifTitle").textContent=title; $("notifBody").textContent=body;
+    var n=$("notif"); n.classList.add("show");
+    clearTimeout(notifTimer); notifTimer=setTimeout(function(){n.classList.remove("show");},5200);
+  }
+  $("notif").addEventListener("click",function(){ $("notif").classList.remove("show"); showScreen("scr-pass"); });
+
+  /* ── navegação ── */
+  var TAB_OF = {"scr-circuito":"scr-circuito","scr-cidade":"scr-circuito","scr-codigo":"scr-circuito","scr-ingresso":"scr-circuito","scr-pass":"scr-pass","scr-marca":"scr-marca","scr-org":"scr-org"};
+  function showScreen(id){
+    var scrs=document.querySelectorAll(".screen");
+    for(var i=0;i<scrs.length;i++) scrs[i].classList.toggle("active",scrs[i].id===id);
+    var tabs=document.querySelectorAll(".tab");
+    for(var j=0;j<tabs.length;j++) tabs[j].classList.toggle("on",tabs[j].getAttribute("data-scr")===TAB_OF[id]);
+    var act=document.getElementById(id); if(act) act.scrollTop=0;
+  }
   (function(){
-    var days = document.querySelectorAll(".day");
-    for (var i=0;i<days.length;i++){
-      days[i].addEventListener("click", function(){
-        state.day = parseInt(this.getAttribute("data-day"),10) || 0;
-        for (var j=0;j<days.length;j++) days[j].classList.toggle("on", days[j]===this);
-        renderAgenda();
+    var tabs=document.querySelectorAll(".tab");
+    for(var i=0;i<tabs.length;i++){
+      tabs[i].addEventListener("click",function(){ showScreen(this.getAttribute("data-scr")); });
+    }
+  })();
+  $("backCirc").addEventListener("click",function(){ showScreen("scr-circuito"); });
+  $("backCid1").addEventListener("click",function(){ showScreen("scr-cidade"); });
+  $("backCid2").addEventListener("click",function(){ showScreen("scr-cidade"); });
+  $("emptyGo").addEventListener("click",function(){ showScreen("scr-circuito"); });
+
+  /* ── circuito ── */
+  function cityByK(k){ for(var i=0;i<CIDADES.length;i++) if(CIDADES[i].k===k) return CIDADES[i]; return CIDADES[0]; }
+  function renderCircuito(){
+    var box=$("cityList"); box.innerHTML="";
+    CIDADES.forEach(function(c){
+      var b=document.createElement("button");
+      b.className="citycard"+(c.hot?" hot":"");
+      var left='<span>'+(c.hot?'<span class="badge">'+escapeHtml(c.hot)+'</span><br>':'')+
+        '<span class="cn">'+escapeHtml(c.n)+'</span>'+
+        '<div class="cm">'+c.uf+(c.ed?" · "+escapeHtml(c.ed):"")+'</div></span>';
+      var right='<span class="cd">'+escapeHtml(c.d)+(c.conf?'<small>confirmado</small>':'<small>a confirmar</small>')+'</span>';
+      b.innerHTML=left+right;
+      b.addEventListener("click",function(){ goCity(c.k); });
+      box.appendChild(b);
+    });
+    $("spStripName").textContent=spName();
+  }
+  function goCity(k){
+    state.cityK=k;
+    var c=cityByK(k);
+    $("ctNome").textContent=c.n;
+    $("ctMeta").textContent=c.uf+(c.ed?" · "+c.ed:"")+" · "+c.d;
+    $("ctLocal").textContent=(c.local||"Local a divulgar")+(c.hot?" · "+c.hot.toLowerCase()+" 2026":"");
+    $("cdCity").textContent="Convidado de marca · "+c.n;
+    $("txCity").textContent="Ingresso · "+c.n;
+    renderProg(k);
+    showScreen("scr-cidade");
+  }
+  function renderProg(k){
+    var box=$("ctProg"); box.innerHTML="";
+    if(k!=="bsb"){
+      box.innerHTML='<div class="soon">Programação em breve — será publicada aqui no app, com lembrete por notificação.</div>';
+      return;
+    }
+    PROG_BSB.forEach(function(day){
+      var dl=document.createElement("div"); dl.className="day-lbl"; dl.textContent=day.dia; box.appendChild(dl);
+      day.itens.forEach(function(it){
+        var row=document.createElement("div"); row.className="ag-item";
+        var title=it.sp?('Desfile <span class="sp-tag">'+escapeHtml(spName())+"</span>"):escapeHtml(it.n);
+        row.innerHTML='<div class="ag-time">'+it.t+'</div><div><div class="ag-title">'+title+'</div><div class="ag-kind">'+escapeHtml(it.k)+"</div></div>";
+        box.appendChild(row);
+      });
+    });
+  }
+
+  /* ── acesso ── */
+  $("accConvidado").addEventListener("click",function(){
+    $("codeInput").value=""; $("codeOk").classList.remove("show"); $("leadForm").classList.remove("show");
+    showScreen("scr-codigo");
+  });
+  $("accIngresso").addEventListener("click",function(){
+    $("payBox").classList.remove("show"); $("paySt").classList.remove("ok");
+    showScreen("scr-ingresso");
+  });
+  $("accVip").addEventListener("click",function(){
+    toast("VIP: no app final, convite enviado pela organização — ative com seu código.");
+  });
+  $("accImprensa").addEventListener("click",function(){
+    toast("Imprensa: no app final, formulário de credenciamento com aprovação da produção.");
+  });
+
+  /* ── convidado: código → lead → convite ── */
+  var codeMarca="", codeSeq="";
+  function marcaFromPrefix(p){
+    var up=p.toUpperCase();
+    if(up==="FORUM") return "Fórum";
+    if(up==="JJ"||up==="JOHN") return "John John";
+    if(up==="LEZ") return "Lez a Lez";
+    return p.charAt(0).toUpperCase()+p.slice(1).toLowerCase();
+  }
+  $("btnValida").addEventListener("click",function(){
+    var v=$("codeInput").value.trim();
+    var m=v.match(/^([A-Za-zÀ-ú]{2,14})[-. ]?(\d{3,4})$/);
+    if(!m){ toast("Código no formato MARCA-0000 (ex.: FORUM-0012)."); return; }
+    codeMarca=marcaFromPrefix(m[1]); codeSeq=m[2];
+    $("okMarca").textContent=codeMarca; $("okSeq").textContent=codeSeq;
+    $("codeOk").classList.add("show");
+    $("leadForm").classList.add("show");
+    setTimeout(function(){ var f=$("fNome"); if(f) f.focus(); },250);
+  });
+  $("codeInput").addEventListener("keydown",function(ev){ if(ev.key==="Enter") $("btnValida").click(); });
+  function leadOk(){
+    return $("fNome").value.trim().length>2 && $("fLgpd").checked;
+  }
+  ["fNome","fLgpd"].forEach(function(id){
+    $(id).addEventListener("input",function(){ $("btnGerar").disabled=!leadOk(); });
+    $(id).addEventListener("change",function(){ $("btnGerar").disabled=!leadOk(); });
+  });
+  $("btnGerar").addEventListener("click",function(){
+    if(!leadOk()) return;
+    state.pass={
+      kind:"CONVIDADO", marca:codeMarca, nome:$("fNome").value.trim(),
+      cityK:state.cityK, cod:codeMarca.toUpperCase().replace(/[^A-ZÀ-Ú]/g,"").slice(0,5)+"-"+codeSeq
+    };
+    renderPass(); showScreen("scr-pass");
+    toast("Convite gerado — bem-vindo(a) ao CNFW ✦");
+    setTimeout(function(){
+      push("Seu convite chegou ✦", cityByK(state.cityK).n+" · convite da "+state.pass.marca+" confirmado.");
+    },1000);
+  });
+
+  /* ── ingresso ── */
+  (function(){
+    var tks=document.querySelectorAll(".tk");
+    for(var i=0;i<tks.length;i++){
+      tks[i].addEventListener("click",function(){
+        for(var j=0;j<tks.length;j++) tks[j].classList.remove("sel");
+        this.classList.add("sel");
+        state.tkCat=this.getAttribute("data-cat");
+        state.tkPreco=parseInt(this.getAttribute("data-preco"),10)||120;
+        $("pgValor").textContent="R$ "+state.tkPreco;
       });
     }
   })();
+  var payTimer=null;
+  $("btnPagar").addEventListener("click",function(){
+    var nome=$("tNome").value.trim();
+    if(nome.length<3){ toast("Informe o nome do titular do ingresso."); return; }
+    var box=$("payBox"), st=$("paySt");
+    st.classList.remove("ok"); st.textContent="PIX simulado · aguardando pagamento…";
+    box.classList.add("show");
+    clearTimeout(payTimer);
+    payTimer=setTimeout(function(){
+      st.classList.add("ok"); st.textContent="✓ Pagamento aprovado";
+      state.pass={ kind:"INGRESSO", marca:state.tkCat, nome:nome, cityK:state.cityK, cod:"ING-"+(1000+Math.floor(state.tkPreco))+"" };
+      setTimeout(function(){
+        renderPass(); showScreen("scr-pass");
+        toast("Ingresso emitido — está no seu Convite ✦");
+        push("Ingresso confirmado 🎟", cityByK(state.cityK).n+" · "+state.tkCat.toLowerCase()+" · apresente o QR na entrada.");
+      },900);
+    },1800);
+  });
 
-  /* ── portaria ── */
+  /* ── pass ── */
+  function renderPass(){
+    var has=!!state.pass;
+    $("passEmpty").style.display=has?"none":"block";
+    $("passWrap").style.display=has?"block":"none";
+    $("passSp").textContent=spName();
+    if(!has) return;
+    var p=state.pass, c=cityByK(p.cityK);
+    $("passName").textContent=p.nome;
+    $("passRole").textContent=p.kind==="INGRESSO"?"Titular":"Convidado(a)";
+    var chip=$("passChip");
+    if(p.kind==="INGRESSO"){ chip.textContent="INGRESSO · "+p.marca; chip.className="cred-chip ing"; }
+    else{ chip.textContent="CONVIDADO · "+p.marca.toUpperCase(); chip.className="cred-chip conv"; }
+    $("pgCid").textContent=SIGLA[p.cityK]||"—";
+    var dm=(c.d||"").match(/^(\d+)[–-]\d+\s+(\S+)$/);
+    $("pgData").textContent=dm?(dm[1]+" "+dm[2]):(c.d||"—");
+    $("pgEnt").textContent=p.kind==="INGRESSO"?(p.marca==="LOUNGE"?"LOUNGE":"GERAL"):"CONVIDADO";
+    $("pgCod").textContent=p.cod||"—";
+    $("pgTipo").textContent=p.kind==="INGRESSO"?"PAGO":"CORTESIA";
+    $("pgLocal").textContent=(c.local||"Local a divulgar")+" — "+c.n;
+    $("qrSub").textContent="CFW26 · "+c.n.toUpperCase();
+  }
+  $("wApple").addEventListener("click",function(){ toast("No app final, o passe entraria agora na sua Apple Wallet."); });
+  $("wGoogle").addEventListener("click",function(){ toast("No app final, o passe entraria agora na sua Google Wallet."); });
+
+  /* ── painel da marca ── */
+  function renderMarca(){
+    var box=$("mCodes"); box.innerHTML="";
+    CODES_DEMO.forEach(function(r){
+      var row=document.createElement("div"); row.className="code-row";
+      row.innerHTML='<span><span class="cc">'+r.c+'</span>'+(r.who?' <span class="who">· '+escapeHtml(r.who)+"</span>":"")+"</span>"+
+        '<span class="pill '+(r.on?"on":"off")+'">'+(r.on?"Ativado":"Disponível")+"</span>";
+      box.appendChild(row);
+    });
+    var more=document.createElement("div"); more.className="code-row";
+    more.innerHTML='<span class="who">+ 44 códigos…</span><span></span>';
+    box.appendChild(more);
+  }
+  $("btnCopiar").addEventListener("click",function(){
+    var list=[]; for(var i=1;i<=50;i++) list.push("FORUM-"+String(i).padStart(4,"0"));
+    var txt=list.join("\n");
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){ toast("50 códigos copiados — é só colar no WhatsApp da marca."); },
+          function(){ toast("50 códigos prontos (cópia indisponível neste navegador)."); });
+      } else { toast("50 códigos prontos (cópia indisponível neste navegador)."); }
+    }catch(e){ toast("50 códigos prontos (cópia indisponível neste navegador)."); }
+  });
+
+  /* ── organização ── */
   function updateStats(){
-    $("statCk").textContent = state.ck.toLocaleString("pt-BR");
-    $("statPct").innerHTML = Math.round(state.ck/state.EMIT*100) + "<small>%</small>";
+    $("statCk").textContent=state.ck.toLocaleString("pt-BR");
+    $("statPct").innerHTML=Math.round(state.ck/state.EMIT*100)+"<small>%</small>";
   }
-  function hhmm(){
-    var d = new Date();
-    return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
-  }
-  var GUESTS = [
-    {who:"Marina Duarte",  det:"IMPRENSA · Fila B · Assento 07"},
-    {who:"Carlos Menezes", det:"COMPRADOR · Lounge trade"},
-    {who:"Ana Beatriz Rocha", det:"VIP · Fila A · Assento 05"}
+  function hhmm(){ var d=new Date(); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
+  var GUESTS=[
+    {who:"Marina Duarte", det:"IMPRENSA · credencial 0107"},
+    {who:"Carlos Menezes", det:"CONVIDADO · John John · JJ-0031"},
+    {who:"Ana Beatriz Rocha", det:"INGRESSO · Lounge · ING-1240"}
   ];
-  var scanFirstAt = null;
-  $("scanBtn").addEventListener("click", function(){
-    var res = $("scanRes"), st = $("resSt"), who = $("resWho"), det = $("resDet");
-    var n = state.scanN++;
+  var scanFirstAt=null;
+  $("scanBtn").addEventListener("click",function(){
+    var res=$("scanRes"), st=$("resSt"), who=$("resWho"), det=$("resDet");
+    var n=state.scanN++;
     res.classList.remove("ok","dup"); res.classList.add("show");
-    if (n === 0){
-      scanFirstAt = hhmm();
-      res.classList.add("ok");
-      st.textContent = "✓ Credencial válida";
-      who.textContent = state.nome;
-      det.textContent = state.cred + " · Fila A · Assento 03 · " + scanFirstAt;
+    var meNome=state.pass?state.pass.nome:"KyAnn Kartz";
+    var meDet=state.pass?((state.pass.kind==="INGRESSO"?"INGRESSO · ":"CONVIDADO · ")+state.pass.marca+" · "+(state.pass.cod||"")):"CONVIDADO · Fórum · FORUM-0012";
+    if(n===0){
+      scanFirstAt=hhmm();
+      res.classList.add("ok"); st.textContent="✓ Acesso liberado";
+      who.textContent=meNome; det.textContent=meDet+" · "+scanFirstAt;
       state.ck++;
-    } else if (n === 1){
-      res.classList.add("dup");
-      st.textContent = "⚠ Já utilizada";
-      who.textContent = state.nome;
-      det.textContent = "Check-in feito às " + (scanFirstAt || hhmm()) + " — entrada bloqueada";
+    } else if(n===1){
+      res.classList.add("dup"); st.textContent="⚠ Já utilizado";
+      who.textContent=meNome; det.textContent="Check-in feito às "+(scanFirstAt||hhmm())+" — entrada bloqueada";
     } else {
-      var g = GUESTS[(n-2) % GUESTS.length];
-      res.classList.add("ok");
-      st.textContent = "✓ Credencial válida";
-      who.textContent = g.who;
-      det.textContent = g.det + " · " + hhmm();
+      var g=GUESTS[(n-2)%GUESTS.length];
+      res.classList.add("ok"); st.textContent="✓ Acesso liberado";
+      who.textContent=g.who; det.textContent=g.det+" · "+hhmm();
       state.ck++;
     }
     updateStats();
   });
-
-  /* ── onboarding ── */
-  function bindChips(wrapId, onSel){
-    var wrap = $(wrapId);
-    wrap.addEventListener("click", function(ev){
-      var b = ev.target.closest(".chip");
-      if (!b) return;
-      var chips = wrap.querySelectorAll(".chip");
-      for (var i=0;i<chips.length;i++) chips[i].classList.toggle("sel", chips[i]===b);
-      onSel(b.getAttribute("data-v"));
+  function renderBars(){
+    var box=$("brandBars"); box.innerHTML="";
+    COMPARECIMENTO.forEach(function(b){
+      var pct=Math.round(b.a/b.t*100);
+      var el=document.createElement("div"); el.className="bb";
+      el.innerHTML='<div class="r1"><span class="bn">'+escapeHtml(b.m)+'</span><span class="bv">'+b.a+"/"+b.t+" · "+pct+"%</span></div>"+
+        '<div class="bar"><i style="width:'+pct+'%"></i></div>';
+      box.appendChild(el);
     });
   }
-  bindChips("obCred", function(v){ state.cred = v; });
-  bindChips("obCity", function(v){ if (v.indexOf("+")===-1) state.cidade = v; });
-  $("obEnter").addEventListener("click", function(){
-    var n = $("obName").value.trim();
-    if (n) state.nome = n;
-    $("dNome").value = state.nome;
-    $("dCred").value = (["VIP","IMPRENSA","COMPRADOR"].indexOf(state.cred)>=0) ? state.cred : "VIP";
-    renderIdentity();
-    $("ob").classList.add("hide");
-    setTimeout(function(){
-      push("Seu convite chegou ✦", "Ceará Fashion Week · 29 out — credencial " + state.cred + " confirmada.");
-    }, 900);
-  });
 
   /* ── demo controls ── */
-  $("fab").addEventListener("click", function(){ $("demoPanel").classList.add("open"); });
-  $("demoClose").addEventListener("click", function(){ $("demoPanel").classList.remove("open"); });
-  $("dNome").addEventListener("input", function(){
-    if (this.value.trim()) { state.nome = this.value.trim(); renderIdentity(); }
+  $("fab").addEventListener("click",function(){ $("demoPanel").classList.add("open"); });
+  $("demoClose").addEventListener("click",function(){ $("demoPanel").classList.remove("open"); });
+  $("dSp").addEventListener("input",function(){
+    state.sp=this.value;
+    $("spStripName").textContent=spName();
+    $("passSp").textContent=spName();
+    renderProg(state.cityK);
   });
-  $("dSp").addEventListener("input", function(){
-    state.sp = this.value; renderSponsor();
-  });
-  $("dCred").addEventListener("change", function(){
-    state.cred = this.value; renderIdentity();
-  });
-  $("dPush").addEventListener("click", function(){
+  $("dPush").addEventListener("click",function(){
     $("demoPanel").classList.remove("open");
     setTimeout(function(){
-      push("Mudança de horário", "O desfile " + spName() + " foi para 21h30 — Sala principal.");
-    }, 350);
+      push("Faltam 3 horas ✦", cityByK(state.cityK).n+" Fashion Week · abertura 19h — seu convite está pronto.");
+    },350);
   });
-  $("dReset").addEventListener("click", function(){ location.reload(); });
+  $("dReset").addEventListener("click",function(){ location.reload(); });
 
-  /* ── wallet ── */
-  $("wApple").addEventListener("click", function(){
-    toast("No app final, o passe entraria agora na sua Apple Wallet.");
-  });
-  $("wGoogle").addEventListener("click", function(){
-    toast("No app final, o passe entraria agora na sua Google Wallet.");
-  });
+  /* ── deep links p/ demo e testes: #c-bsb #codigo #ingresso #pass #marca #org ── */
+  function handleHash(){
+    var h=(location.hash||"").replace("#","");
+    if(!h) return;
+    if(h.indexOf("c-")===0){ goCity(h.slice(2)); return; }
+    if(h==="codigo"){ goCity("bsb"); $("accConvidado").click(); return; }
+    if(h==="ingresso"){ goCity("bsb"); $("accIngresso").click(); return; }
+    if(h==="pass"){
+      if(!state.pass) state.pass={kind:"CONVIDADO",marca:"Fórum",nome:"KyAnn Kartz",cityK:"bsb",cod:"FORUM-0012"};
+      renderPass(); showScreen("scr-pass"); return;
+    }
+    if(h==="marca"){ showScreen("scr-marca"); return; }
+    if(h==="org"){ showScreen("scr-org"); return; }
+  }
 
   /* ── boot ── */
-  renderIdentity(); renderSponsor(); renderCities(); renderAgenda(); updateStats();
+  renderCircuito(); renderMarca(); renderBars(); renderPass(); updateStats();
+  handleHash();
 })();
 </script>
